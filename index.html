@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dbe7f3">
+  <title>Food State</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Resource-based cooking</p>
+      <h1>Food State</h1>
+      <p class="sub">Tap what you already have. The app tells you the smallest next move.</p>
+    </header>
+
+    <section class="card">
+      <div class="section-title-row">
+        <h2>What do you have right now?</h2>
+        <button id="resetBtn" class="ghost-btn" type="button">Reset</button>
+      </div>
+      <div class="toggle-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="card output-card">
+      <p class="label">Suggested move</p>
+      <div id="statusLine" class="status-line">Tap a category to begin.</div>
+      <div id="detailLine" class="detail-line">Goal: complete the plate with the smallest possible action.</div>
+    </section>
+
+    <section class="card">
+      <div class="section-title-row">
+        <h2>What's expiring soon?</h2>
+        <button id="addExpiryBtn" class="primary-btn" type="button">Add item</button>
+      </div>
+      <div id="expiryList" class="expiry-list empty-state">No expiring items added yet.</div>
+    </section>
+
+    <section class="card quick-card">
+      <h2>Quick lens</h2>
+      <div class="quick-grid">
+        <div class="quick-pill"><span>Protein</span><strong id="proteinState">Missing</strong></div>
+        <div class="quick-pill"><span>Base</span><strong id="baseState">Missing</strong></div>
+        <div class="quick-pill"><span>Veg</span><strong id="vegState">Missing</strong></div>
+      </div>
+    </section>
+
+    <template id="expiryItemTemplate">
+      <div class="expiry-item">
+        <div class="expiry-main">
+          <input class="expiry-name" type="text" placeholder="Item name">
+          <select class="expiry-days">
+            <option value="0">Use today</option>
+            <option value="1">1 day</option>
+            <option value="2">2 days</option>
+            <option value="3">3 days</option>
+            <option value="4">4 days</option>
+            <option value="5">5 days</option>
+            <option value="6">6 days</option>
+            <option value="7">7 days</option>
+          </select>
+        </div>
+        <div class="expiry-actions">
+          <span class="expiry-badge"></span>
+          <button class="ghost-btn delete-expiry" type="button">Delete</button>
+        </div>
+      </div>
+    </template>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
